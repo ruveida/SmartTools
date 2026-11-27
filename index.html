@@ -1,119 +1,148 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartTools</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f6ff;
+  background: #f1f5ff;
   color: #172554;
+  text-align: center;
 }
 header {
   background: #173b82;
   color: white;
-  padding: 25px;
-  text-align: center;
+  padding: 28px 15px;
 }
 main {
-  max-width: 900px;
-  margin: 35px auto;
-  padding: 20px;
-  text-align: center;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 15px;
 }
-input {
-  width: 85%;
-  padding: 14px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-}
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 15px;
-  margin-top: 30px;
-}
-.tool {
+.card {
   background: white;
-  padding: 25px 10px;
-  border-radius: 14px;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 15px;
   box-shadow: 0 3px 12px #0001;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
+#display {
+  width: 100%;
+  padding: 16px;
+  font-size: 26px;
+  text-align: left;
+  direction: ltr;
+  border: 1px solid #ccd5e5;
+  border-radius: 10px;
+  margin-bottom: 12px;
 }
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 17px 5px;
+  font-size: 21px;
+  background: #e3eaff;
+  color: #173b82;
+  cursor: pointer;
+}
+button:active { background: #b9ccff; }
+.equal { background: #173b82; color: white; }
+.clear { background: #ffe0e0; color: #a11; }
+.tool {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  font-size: 17px;
+}
+footer { padding: 20px; color: #64748b; }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>🌐 SmartTools</h1>
-  <p>All the Tools You Need in One Place</p>
+  <h1>SmartTools</h1>
+  <p>أدوات ذكية وسهلة ومجانية</p>
 </header>
+
 <main>
-  <h2>Welcome to SmartTools</h2>
-  <p>Discover useful online tools in one place.</p>
-  <input type="search" placeholder="Search for a tool...">
-  <div class="tools">
-    <div class="tool">📄 PDF Tools</div>
-    <div class="tool">🖼️ Image Tools</div>
-    <div class="tool">🧮 Calculators</div>
-    <div class="tool">🌍 Languages</div>
-    <div class="tool">✍️ Text Tools</div>
-    <div class="tool">📏 Unit Converter</div>
-  </div>
+  <section class="card">
+    <h2>🧮 الآلة الحاسبة</h2>
+    <input id="display" value="0" readonly>
+    <div class="keys">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="add('/')">÷</button>
+      <button onclick="add('*')">×</button>
+      <button onclick="add('-')">−</button>
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button onclick="add('+')">+</button>
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button onclick="add('.')">.</button>
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button onclick="add('0')" style="grid-column:span 4">0</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ أدوات SmartTools</h2>
+    <p>سنضيف الأدوات واحدة تلو الأخرى حتى تعمل فعليًا.</p>
+    <button class="tool" onclick="showMessage('أداة PDF قيد الإعداد')">📄 أدوات PDF</button>
+    <button class="tool" onclick="showMessage('أدوات الصور قيد الإعداد')">🖼️ أدوات الصور</button>
+    <button class="tool" onclick="showMessage('أدوات النصوص قيد الإعداد')">📝 أدوات النصوص</button>
+  </section>
+  <p id="message"></p>
 </main>
-<footer>© 2026 SmartTools</footer>
-  <!-- SmartTools Calculator -->
-<section style="background:white;padding:25px;margin:25px auto;border-radius:15px;max-width:400px;text-align:center;box-shadow:0 3px 12px #0001">
-  <h2>🧮 SmartTools Calculator</h2>
-  <input id="calcDisplay" type="text" readonly value="0"
-    style="width:90%;padding:15px;font-size:25px;text-align:right;margin-bottom:15px">
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-    <button onclick="clearCalc()">C</button>
-    <button onclick="addCalc('/')">÷</button>
-    <button onclick="addCalc('*')">×</button>
-    <button onclick="addCalc('-')">−</button>
-    <button onclick="addCalc('7')">7</button>
-    <button onclick="addCalc('8')">8</button>
-    <button onclick="addCalc('9')">9</button>
-    <button onclick="addCalc('+')">+</button>
-    <button onclick="addCalc('4')">4</button>
-    <button onclick="addCalc('5')">5</button>
-    <button onclick="addCalc('6')">6</button>
-    <button onclick="addCalc('.')">.</button>
-    <button onclick="addCalc('1')">1</button>
-    <button onclick="addCalc('2')">2</button>
-    <button onclick="addCalc('3')">3</button>
-    <button onclick="calculate()">=</button>
-    <button onclick="addCalc('0')" style="grid-column:span 4">0</button>
-  </div>
-</section>
+
+<footer>SmartTools © 2026</footer>
+
 <script>
-let calcValue = '';
-function addCalc(value) {
-  calcValue += value;
-  document.getElementById('calcDisplay').value = calcValue;
+let expression = '';
+
+function add(value) {
+  expression += value;
+  document.getElementById('display').value = expression;
 }
-function clearCalc() {
-  calcValue = '';
-  document.getElementById('calcDisplay').value = '0';
+
+function clearDisplay() {
+  expression = '';
+  document.getElementById('display').value = '0';
 }
+
 function calculate() {
   try {
-    if (!/^[0-9+\-*/.() ]+$/.test(calcValue)) throw Error();
-    const result = Function('"use strict"; return (' + calcValue + ')')();
-    if (!Number.isFinite(result)) throw Error();
-    calcValue = String(result);
-    document.getElementById('calcDisplay').value = calcValue;
+    if (!expression || !/^[0-9+\-*/.() ]+$/.test(expression)) {
+      throw new Error();
+    }
+    const result = Function('"use strict"; return (' + expression + ')')();
+    if (!Number.isFinite(result)) throw new Error();
+    expression = String(result);
+    document.getElementById('display').value = expression;
   } catch {
-    document.getElementById('calcDisplay').value = 'Error';
-    calcValue = '';
+    expression = '';
+    document.getElementById('display').value = 'خطأ';
   }
 }
-  </script>
+
+function showMessage(message) {
+  document.getElementById('message').textContent = message;
+}
+</script>
+
 </body>
-  </html>
+</html>
