@@ -69,3 +69,51 @@ footer {
 <footer>© 2026 SmartTools</footer>
 </body>
   </html>
+<!-- SmartTools Calculator -->
+<section style="background:white;padding:25px;margin:25px auto;border-radius:15px;max-width:400px;text-align:center;box-shadow:0 3px 12px #0001">
+  <h2>🧮 SmartTools Calculator</h2>
+  <input id="calcDisplay" type="text" readonly value="0"
+    style="width:90%;padding:15px;font-size:25px;text-align:right;margin-bottom:15px">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <button onclick="clearCalc()">C</button>
+    <button onclick="addCalc('/')">÷</button>
+    <button onclick="addCalc('*')">×</button>
+    <button onclick="addCalc('-')">−</button>
+    <button onclick="addCalc('7')">7</button>
+    <button onclick="addCalc('8')">8</button>
+    <button onclick="addCalc('9')">9</button>
+    <button onclick="addCalc('+')">+</button>
+    <button onclick="addCalc('4')">4</button>
+    <button onclick="addCalc('5')">5</button>
+    <button onclick="addCalc('6')">6</button>
+    <button onclick="addCalc('.')">.</button>
+    <button onclick="addCalc('1')">1</button>
+    <button onclick="addCalc('2')">2</button>
+    <button onclick="addCalc('3')">3</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="addCalc('0')" style="grid-column:span 4">0</button>
+  </div>
+</section>
+<script>
+let calcValue = '';
+function addCalc(value) {
+  calcValue += value;
+  document.getElementById('calcDisplay').value = calcValue;
+}
+function clearCalc() {
+  calcValue = '';
+  document.getElementById('calcDisplay').value = '0';
+}
+function calculate() {
+  try {
+    if (!/^[0-9+\-*/.() ]+$/.test(calcValue)) throw Error();
+    const result = Function('"use strict"; return (' + calcValue + ')')();
+    if (!Number.isFinite(result)) throw Error();
+    calcValue = String(result);
+    document.getElementById('calcDisplay').value = calcValue;
+  } catch {
+    document.getElementById('calcDisplay').value = 'Error';
+    calcValue = '';
+  }
+}
+                                      </script>
