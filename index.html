@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +34,7 @@ main {
   width: 100%;
   padding: 16px;
   font-size: 26px;
-  text-align: left;
+  text-align: right;
   direction: ltr;
   border: 1px solid #ccd5e5;
   border-radius: 10px;
@@ -54,6 +53,7 @@ button {
   background: #e3eaff;
   color: #173b82;
   cursor: pointer;
+  touch-action: manipulation;
 }
 button:active { background: #b9ccff; }
 .equal { background: #173b82; color: white; }
@@ -64,6 +64,11 @@ button:active { background: #b9ccff; }
   margin: 10px 0;
   font-size: 17px;
 }
+#message {
+  font-weight: bold;
+  color: #173b82;
+  min-height: 24px;
+}
 footer { padding: 20px; color: #64748b; }
 </style>
 </head>
@@ -71,78 +76,8 @@ footer { padding: 20px; color: #64748b; }
 
 <header>
   <h1>SmartTools</h1>
-  <p>أدوات ذكية وسهلة ومجانية</p>
+  <p>Smart, Simple & Free Online Tools</p>
 </header>
 
 <main>
   <section class="card">
-    <h2>🧮 الآلة الحاسبة</h2>
-    <input id="display" value="0" readonly>
-    <div class="keys">
-      <button class="clear" onclick="clearDisplay()">C</button>
-      <button onclick="add('/')">÷</button>
-      <button onclick="add('*')">×</button>
-      <button onclick="add('-')">−</button>
-      <button onclick="add('7')">7</button>
-      <button onclick="add('8')">8</button>
-      <button onclick="add('9')">9</button>
-      <button onclick="add('+')">+</button>
-      <button onclick="add('4')">4</button>
-      <button onclick="add('5')">5</button>
-      <button onclick="add('6')">6</button>
-      <button onclick="add('.')">.</button>
-      <button onclick="add('1')">1</button>
-      <button onclick="add('2')">2</button>
-      <button onclick="add('3')">3</button>
-      <button class="equal" onclick="calculate()">=</button>
-      <button onclick="add('0')" style="grid-column:span 4">0</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>🛠️ أدوات SmartTools</h2>
-    <p>سنضيف الأدوات واحدة تلو الأخرى حتى تعمل فعليًا.</p>
-    <button class="tool" onclick="showMessage('أداة PDF قيد الإعداد')">📄 أدوات PDF</button>
-    <button class="tool" onclick="showMessage('أدوات الصور قيد الإعداد')">🖼️ أدوات الصور</button>
-    <button class="tool" onclick="showMessage('أدوات النصوص قيد الإعداد')">📝 أدوات النصوص</button>
-  </section>
-  <p id="message"></p>
-</main>
-
-<footer>SmartTools © 2026</footer>
-
-<script>
-let expression = '';
-
-function add(value) {
-  expression += value;
-  document.getElementById('display').value = expression;
-}
-
-function clearDisplay() {
-  expression = '';
-  document.getElementById('display').value = '0';
-}
-
-function calculate() {
-  try {
-    if (!expression || !/^[0-9+\-*/.() ]+$/.test(expression)) {
-      throw new Error();
-    }
-    const result = Function('"use strict"; return (' + expression + ')')();
-    if (!Number.isFinite(result)) throw new Error();
-    expression = String(result);
-    document.getElementById('display').value = expression;
-  } catch {
-    expression = '';
-    document.getElementById('display').value = 'خطأ';
-  }
-}
-
-function showMessage(message) {
-  document.getElementById('message').textContent = message;
-}
-</script>
-
-</body>
-</html>
